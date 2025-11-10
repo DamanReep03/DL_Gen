@@ -1,0 +1,86 @@
+#Architecture:
+
+Frontend: React/Vue/Next.js — search UI, results, filters, preview player.
+
+Backend API: Node.js/Express or Python/Flask or FastAPI — coordinate queries, rate-limit, cache results.
+
+Search/index: Elasticsearch or MeiliSearch for fast search & faceting.
+
+Storage: Postgres for metadata; Redis for caching; S3 for user uploads (if any).
+
+Scraping/Crawling layer (only for allowed sources): Scrapy or headless browser (Playwright) — but prefer APIs.
+
+Queueing: RabbitMQ / Redis + RQ / Celery for background crawls/updates.
+
+Auth & Payments: OAuth for service APIs, user accounts, Stripe for payments.
+
+Legal & moderation: DMCA, content moderation interfaces, logging.
+
+CDN & Hosting: Cloud provider (AWS/GCP), CloudFront or Cloudflare.
+
+
+
+#Technical details and tips:
+
+Prefer APIs over scraping. Official APIs are stable and legal; scraping may violate ToS.
+
+Rate limiting & politeness. Use exponential backoff and respect target servers.
+
+Caching. Cache external API results to lower cost and avoid rate limits.
+
+Normalization. Map metadata from multiple providers into your canonical schema.
+
+Search relevance. Use fuzzy matching, synonym lists, and scoring.
+
+Security. Sanitize inputs, secure API keys, use HTTPS, protect endpoints.
+
+Monitoring & observability. Track errors, latency, and external API changes.
+
+Internationalization & rights management. Content availability often varies by country — show availability per region.
+
+
+
+
+#Checklist to keep us legal & safe:
+
+ Use official APIs where possible.
+
+ Cache results and respect rate limits.
+
+ Never host or redistribute copyrighted files without license.
+
+ Publish DMCA policy and takedown contact.
+
+ Keep logs and an admin moderation flow.
+
+ Store API keys and secrets securely (don’t commit them).
+
+ Display explicit source and link to the original owner page.
+
+
+
+
+ #ROADMAP:
+ 
+ *Scope- We only intend to get movie links and game links for now
+         we nee APIs for that
+
+ *Basics we need to know about-HTML/CSS/JS 
+                              React
+                              Flask/Express/FastAPI
+                              APIs
+                              OAuth and API keys
+                              Scraping
+                              SQL and Postgres
+                              Caching and Rate limiting
+                              Database and search
+ 
+ *Create minimal backend just for 1 API
+ *Create minimal frontend that can call backend
+ *Add caching and rate limit handling
+ *Add more sources and Normalization
+ *Add search indexing
+ *UX polish and availability info
+ *legalities
+ *Deploy
+ 
